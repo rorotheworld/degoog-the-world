@@ -4,7 +4,7 @@ Shows bookmarks from your self-hosted
 [linkding](https://github.com/sissbruecker/linkding) instance in a panel alongside your
 Degoog search results.
 
-Requires **degoog 0.24.0** or newer.
+Requires **degoog 1.0.0** or newer.
 
 ## Setup
 
@@ -69,10 +69,10 @@ there is no shared cache between the two registries. The plugin caches its own r
 for 30 seconds where Degoog offers a cache, which covers pagination and back/forward, but it
 cannot see the engine's traffic.
 
-**Tab gating is degoog's, not the plugin's.** As of Degoog 0.24.0 the `/api/slots` request
-carries only the query, so an extension cannot tell which tab it is rendering for. degoog
-decides on the client which panels belong to the active tab. The plugin keeps a defensive
-`context.tab` check for the day that changes; today it never fires.
+**Tab gating is degoog's, not the plugin's.** Since degoog 0.26.0 the server decides which
+result tabs a panel belongs to before it calls the panel, using the **Search types** dropdown
+that degoog adds to every slot. It defaults to the web tab, so the panel does not repeat the
+results on the dedicated linkding tab.
 
 **Bang queries are skipped.** A search like `!linkding rust` would otherwise make the panel
 search your bookmarks for the literal string `!linkding rust`. Queries shorter than two
@@ -84,7 +84,10 @@ so the transport and proxy settings configured for this extension apply, falling
 
 **The panel bounds its own requests.** Plugins get no `timeoutMs` setting from degoog, so the
 panel aborts after 3 seconds and briefly caches the failure, rather than letting a hung linkding
-stall every search.
+stall every search. degoog also enforces its own 10 second cap on every slot panel.
+
+**The panel also appears on the no-JS page.** Its markup is plain HTML with no scripts and no
+inline handlers, so degoog 1.0.0 and newer can render it on `/nojs` as well.
 
 **Errors are shown, not swallowed.** A bad token or an unreachable instance renders a short
 message in the panel, because a silently empty panel is indistinguishable from "no bookmarks

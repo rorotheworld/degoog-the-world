@@ -318,6 +318,9 @@ export const slot = {
       options: ["summary", "full"],
       default: "summary",
       fieldset: "Display",
+      // Only meaningful while the origin section is shown. degoog hides the
+      // field but keeps the saved value, so the choice survives a toggle.
+      visibleWhen: { key: "showOrigin", equals: "true" },
       description:
         "summary shows the plain-language derivation and collapses long " +
         "etymology trees; full shows the raw etymology text.",
@@ -381,7 +384,9 @@ export const slot = {
   },
 
   async execute(query, context) {
-    if (context?.tab && context.tab !== "all") return { html: "" };
+    // degoog decides which result tabs this panel belongs to before calling
+    // execute(), using the "Search types" setting it adds to every slot
+    // (degoog 0.26.0 and newer). No tab check is needed here.
 
     const parsed = parseDictionaryQuery(query);
     if (!parsed) return { html: "" };

@@ -169,6 +169,11 @@ export const slot = {
   description:
     "Shows bookmarks from your linkding instance alongside search results.",
   isClientExposed: false,
+  // The panel is plain HTML: links, text and tags, with no <script> and no
+  // inline event handlers. That promise is what lets degoog show the panel on
+  // its script-free /nojs page. Do not add a script or an onclick here without
+  // removing this flag.
+  supportsNojs: true,
   position: "above-results",
   // Degoog renders the "Position" select from this list on its own.
   slotPositions: [
@@ -232,6 +237,10 @@ export const slot = {
       options: ["inline", "card"],
       default: "inline",
       fieldset: "Panel",
+      // Hidden while the panel itself is switched off. degoog still keeps the
+      // saved value and passes it to configure(), so turning the panel back on
+      // restores the previous choice.
+      visibleWhen: { key: "panelEnabled", equals: "true" },
       description:
         "inline blends with the native results, card is a compact bordered panel.",
     },
@@ -242,6 +251,7 @@ export const slot = {
       options: ["title", "snippet", "full"],
       default: "snippet",
       fieldset: "Panel",
+      visibleWhen: { key: "panelEnabled", equals: "true" },
       description:
         "title is the link only, snippet adds the description, full adds the URL and tags.",
     },
@@ -254,6 +264,7 @@ export const slot = {
       step: "1",
       default: "5",
       fieldset: "Panel",
+      visibleWhen: { key: "panelEnabled", equals: "true" },
       description: "How many bookmarks the panel lists at most.",
     },
   ],
@@ -297,16 +308,11 @@ export const slot = {
   },
 
   async execute(query, context) {
-    // On the dedicated linkding tab the engine already owns the results, so a
-    // panel repeating them would be noise.
-    //
-    // As of Degoog 0.24.0 this never fires: the /api/slots request body is only
-    // {query, results?}, so `context.tab` is undefined and the guard falls
-    // through. Degoog gates slots by tab on the client instead, discarding
-    // panels that do not belong to the active tab. The guard is kept because it
-    // is free, it is what the official weather-slot does, and it becomes
-    // correct the moment Degoog starts passing a tab.
-    if (context?.tab && context.tab !== "all") return { html: "" };
+    // Which result tabs this panel belongs to is decided by degoog before
+    // execute() runs, using the "Search types" setting it adds to every slot
+    // (degoog 0.26.0 and newer). It defaults to the web tab, so a panel is not
+    // repeated on the dedicated linkding tab where the engine already owns the
+    // results.
 
     // execute() does not normally run unless trigger() passed, but it does not
     // cost anything to not depend on that.
