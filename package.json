@@ -6,18 +6,18 @@
     {
       "path": "plugins/linkding-slot",
       "name": "linkding",
-      "description": "Integrates a linkding instance into Degoog: an \"In your bookmarks\" panel alongside search results. Requires Degoog 0.24.0 or newer.",
-      "version": "1.0.0",
+      "description": "Integrates a linkding instance into Degoog: an \"In your bookmarks\" panel alongside search results. Requires Degoog 1.0.0 or newer.",
+      "version": "1.1.0",
       "type": "slot",
-      "screenshots": []
+      "minDegoogVersion": "1.0.0"
     },
     {
       "path": "plugins/define-slot",
       "name": "Dictionary",
       "description": "Definitions, pronunciation, synonyms, antonyms, and etymology from a local dictionary server, with PowerThesaurus enrichment. Adapted from SoPat712/degoog-toolkit.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "type": "slot",
-      "screenshots": []
+      "minDegoogVersion": "1.0.0"
     }
   ],
   "engines": [
@@ -25,15 +25,8 @@
       "path": "engines/linkding-engine",
       "name": "linkding Engine",
       "description": "Native linkding bookmark search engine: results in a dedicated tab and via the `!linkding` bang shortcut. Which tabs it feeds is set from Degoog's own engine type override.",
-      "version": "1.0.0",
-      "screenshots": []
-    },
-    {
-      "path": "engines/marginalia",
-      "name": "Marginalia",
-      "description": "Independent web index (small-web, non-commercial sites) via the Marginalia Search API. Merges into the web tab and `!mg` bang.",
-      "version": "1.0.0",
-      "screenshots": []
+      "version": "1.1.0",
+      "minDegoogVersion": "1.0.0"
     }
   ],
   "themes": [],
