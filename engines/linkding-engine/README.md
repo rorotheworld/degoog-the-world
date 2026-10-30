@@ -4,7 +4,7 @@ Searches your self-hosted [linkding](https://github.com/sissbruecker/linkding) b
 from degoog. Results appear in a dedicated **linkding** tab and via the `!linkding` bang
 shortcut.
 
-Requires **degoog 0.21.0** or newer.
+Requires **degoog 1.0.0** or newer.
 
 ## Setup
 
@@ -45,6 +45,7 @@ scraped from the page:
 - **title** — `title`, else `website_title`, else the URL
 - **snippet** — `description`, else `website_description`, else `notes` (capped at 300 chars)
 - **url** — the bookmarked URL
+- **date** — `date_added`, reduced to `YYYY-MM-DD` when linkding provides one
 
 Results without a usable URL are dropped. That includes bookmarks whose URL is not `http` or
 `https` - a `javascript:` URL would otherwise render as a clickable link in Degoog's own origin.
@@ -59,9 +60,11 @@ entered again under Settings → Plugins. Having one configured says nothing abo
 so `outgoingTransport`, `timeoutMs`, and the proxy settings configured for this engine all
 apply, falling back to global `fetch` only if the host injects none.
 
-**Failures are quiet by design.** An unreachable instance, a bad token, or a missing
-configuration logs a `[linkding-engine]` warning and returns no results, rather than throwing
-and disturbing the merged results other engines contributed.
+**Failures are mostly quiet.** A block or a rate limit from linkding is passed to degoog, which
+shows its own "engine blocked" or "rate limited" notice instead of an empty tab. Every other
+error, such as an unreachable instance or a bad token, logs a `[linkding-engine]` warning and
+returns no results, so one broken engine cannot disturb the merged results the others
+contributed.
 
 **`linkding.js` is a duplicate.** It is byte-identical to
 `plugins/linkding-slot/linkding.js`. degoog installs each extension folder independently

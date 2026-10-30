@@ -165,6 +165,21 @@ export function tagsOf(bookmark) {
 }
 
 /**
+ * The day the bookmark was saved, as `YYYY-MM-DD`, or "" when linkding gave
+ * no usable date.
+ *
+ * degoog shows this date next to a result and can use it for date filters.
+ * linkding sends `date_added` as a full ISO timestamp, so only the first ten
+ * characters are kept. The shape is checked instead of slicing blindly: an
+ * unfamiliar value should show no date rather than a broken one.
+ */
+export function dateOf(bookmark) {
+  const raw = String(bookmark?.date_added || "").trim();
+  const match = raw.match(/^(\d{4}-\d{2}-\d{2})/);
+  return match ? match[1] : "";
+}
+
+/**
  * The bookmarked URL, but only if it uses a safe scheme.
  *
  * Escaping a URL before putting it in an href stops it breaking out of the

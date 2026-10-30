@@ -14,6 +14,7 @@
 //       Generate a token in linkding under Settings > Integrations > REST API.
 
 import {
+  dateOf,
   normalizeBaseUrl,
   searchBookmarks,
   titleOf,
@@ -144,6 +145,8 @@ export default class LinkdingEngine {
           title: titleOf(bookmark),
           url: urlOf(bookmark),
           snippet: snippetOf(bookmark),
+          // An empty string is fine here; degoog simply shows no date.
+          publishedAt: dateOf(bookmark),
           source: this.name,
         }))
         // urlOf() returns "" for anything that is not http(s), so this also
@@ -151,6 +154,13 @@ export default class LinkdingEngine {
         // returns a non-empty string, so only the url check ever fires.
         .filter((result) => result.url);
     } catch (err) {
+      // degoog marks a blocked or rate-limited engine with an error named
+      // "SentinelBreach". Re-throwing it lets degoog show its own "engine
+      // blocked" notice instead of an empty tab that looks like "no bookmarks
+      // matched". Every other error stays quiet so one broken engine cannot
+      // disturb the merged results the other engines contributed.
+      if (err?.name === "SentinelBreach") throw err;
+
       // String(err?.message ?? err) rather than err.message: if something threw
       // a non-object, reading .message would itself throw from inside the catch
       // and escape executeSearch, taking down the merged results that every
