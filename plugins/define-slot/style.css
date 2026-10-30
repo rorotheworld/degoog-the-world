@@ -714,6 +714,29 @@
   .dslot-related {
     grid-template-columns: 1fr;
   }
+
+  /* The three source links cannot shrink, so on a narrow card they used to run
+     past the right edge and get clipped. Let the header wrap, then give the
+     links a full-width row of their own so every label stays readable. They
+     can still wrap between labels on very narrow screens. */
+  .dslot-kicker-row {
+    flex-wrap: wrap;
+  }
+
+  .dslot-srclinks {
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    /* Column gap replaces the dot separators, row gap keeps wrapped lines apart. */
+    gap: 4px 10px;
+  }
+
+  /* A dot separator left at the end of a wrapped line looks like stray
+     punctuation, so the gap does that job on this breakpoint. */
+  .dslot-srclinks-sep {
+    display: none;
+  }
 }
 
 #results-page .results-slot-panel:has(> .results-slot-panel-body > .dslot-card) {
